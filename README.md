@@ -1,361 +1,114 @@
-# Configuración de WSL, Node.js, Git y SSH para Desarrollo
+# Test Project - Biblioteca de Conocimiento y Ejemplos
 
-Este documento describe paso a paso cómo configurar tu entorno de desarrollo usando **WSL (Windows Subsystem for Linux)**, incluyendo la instalación de Node.js, la configuración de Git con autenticación SSH y la preparación de proyectos con control de versiones.
+Bienvenido al repositorio `test-proyect`, una biblioteca centralizada de documentación, configuraciones y ejemplos para desarrollo web. Este repositorio sirve como referencia y preservación de conocimiento esencial para futuros proyectos.
 
 ---
 
-## 1. Configurar WSL
+## 📋 Estructura del Repositorio
 
-### 1.1. Instalar y configurar WSL
-1. Abre PowerShell y ejecuta:
-   ```powershell
-   wsl --install
-   ```
-2. Reinicia tu computadora si es necesario.
-3. Una vez instalado, configura Ubuntu como tu distribución predeterminada:
-   ```powershell
-   wsl --set-default Ubuntu
-   ```
-
-### 1.2. Verificar WSL
-Ejecuta:
-```bash
-wsl --list --verbose
 ```
-
-Esto debería mostrar algo como:
-```
-NAME                   STATE           VERSION
-* Ubuntu               Running         2
+test-proyect/
+├── README.md                    # Este archivo (índice principal)
+├── setup/                      # Configuración del entorno de desarrollo
+│   ├── README.md               # Índice de configuraciones
+│   ├── wsl-setup.md           # Configuración de WSL y herramientas
+│   └── mongodb-setup.md       # Instalación y configuración de MongoDB
+├── auth/                       # Autenticación y autorización
+│   ├── README.md              # Índice de documentación de auth
+│   └── login-and-protected-routes.md  # Login y rutas protegidas
+└── examples/                   # Ejemplos prácticos y código reutilizable
+    └── README.md              # Índice de ejemplos
 ```
 
 ---
 
-## 2. Configurar Node.js y pnpm
+## 🚀 Documentación Disponible
 
-### 2.1. Instalar `nvm` (Node Version Manager)
-Para gestionar versiones de Node.js:
-1. Ejecuta:
-   ```bash
-   curl -o- https://raw.githubusercontent.com/nvm-sh/nvm/v0.39.5/install.sh | bash
-   ```
-2. Carga `nvm` en tu terminal:
-   ```bash
-   source ~/.bashrc
-   ```
-3. Verifica que `nvm` está instalado:
-   ```bash
-   nvm --version
-   ```
+### 🔧 [Setup - Configuración del Entorno](./setup/)
+Documentación para configurar tu entorno de desarrollo desde cero:
 
-### 2.2. Instalar Node.js
-1. Instalar la última versión LTS de Node.js:
-   ```bash
-   nvm install --lts
-   ```
-2. (Opcional) Instalar una versión específica, por ejemplo, `24.5`:
-   ```bash
-   nvm install 24.5
-   ```
-3. Configurar la versión predeterminada:
-   ```bash
-   nvm alias default lts
-   ```
+- **[WSL Setup](./setup/wsl-setup.md)**: Configuración completa de WSL, Node.js, Git y SSH
+- **[MongoDB Setup](./setup/mongodb-setup.md)**: Instalación y configuración de MongoDB en WSL
 
-### 2.3. Instalar `pnpm`
-1. Instala `pnpm` globalmente:
-   ```bash
-   npm install -g pnpm
-   ```
-2. Verifica la instalación:
-   ```bash
-   pnpm -v
-   ```
+### 🔐 [Auth - Autenticación y Autorización](./auth/)
+Guías para implementar sistemas de autenticación seguros:
+
+- **[Login y Rutas Protegidas](./auth/login-and-protected-routes.md)**: Implementación con Next.js y NextAuth.js
+
+### 💡 [Examples - Ejemplos Prácticos](./examples/)
+Código reutilizable y patrones comunes para desarrollo web (en desarrollo)
 
 ---
 
-## 3. Configurar Git y SSH
+## 🎯 Propósito del Repositorio
 
-### 3.1. Configurar Git
-1. Instala Git si aún no lo tienes:
-   ```bash
-   sudo apt update
-   sudo apt install git -y
-   ```
-2. Configura tu usuario y correo:
-   ```bash
-   git config --global user.name "TuNombre"
-   git config --global user.email "tuemail@example.com"
-   ```
+Este repositorio tiene como objetivo:
 
-### 3.2. Generar una clave SSH
-1. Genera una clave SSH:
-   ```bash
-   ssh-keygen -t ed25519 -C "tuemail@example.com"
-   ```
-   Por defecto, guarda la clave en:
-   ```
-   /home/<TuUsuario>/.ssh/id_ed25519
-   ```
-2. Agrega la clave al agente SSH:
-   ```bash
-   eval "$(ssh-agent -s)"
-   ssh-add ~/.ssh/id_ed25519
-   ```
-
-3. Copia la clave pública:
-   ```bash
-   cat ~/.ssh/id_ed25519.pub
-   ```
-4. Ve a GitHub, y en **Settings > SSH and GPG keys**, agrega la clave pública.
-
-### 3.3. Configurar el remoto de Git con SSH
-1. Cambia la URL del remoto de tu repositorio:
-   ```bash
-   git remote set-url origin git@github.com:Teomago/test-proyect.git
-   ```
-2. Prueba la conexión:
-   ```bash
-   ssh -T git@github.com
-   ```
-
-Deberías ver:
-```
-Hi Teomago! You've successfully authenticated, but GitHub does not provide shell access.
-```
+- **Centralizar conocimiento**: Reunir documentación esencial dispersa en diferentes proyectos
+- **Preservar configuraciones**: Mantener configuraciones probadas y funcionales
+- **Facilitar el desarrollo**: Proporcionar ejemplos prácticos y guías paso a paso
+- **Mejorar la productividad**: Evitar repetir configuraciones y setup desde cero
+- **Compartir buenas prácticas**: Documentar patrones y soluciones efectivas
 
 ---
 
-## 4. Crear un Proyecto
+## 🔄 Estado del Proyecto
 
-### 4.1. Crear una carpeta para proyectos
-1. Navega a tu carpeta de usuario en WSL:
-   ```bash
-   cd ~
-   ```
-2. Crea una carpeta llamada `proyectos`:
-   ```bash
-   mkdir proyectos
-   cd proyectos
-   ```
+### ✅ Completado
+- [x] Estructura base de carpetas
+- [x] Documentación de WSL setup
+- [x] Documentación de MongoDB setup
+- [x] Guía de login y rutas protegidas con NextAuth.js
+- [x] Índices de navegación
 
-### 4.2. Iniciar un proyecto con Git
-1. Crea una carpeta para tu proyecto:
-   ```bash
-   mkdir test-proyect
-   cd test-proyect
-   ```
-2. Inicializa un repositorio Git:
-   ```bash
-   git init
-   ```
-3. Agrega un archivo inicial:
-   ```bash
-   touch README.md
-   echo "# Test Project" > README.md
-   git add .
-   git commit -m "Initial commit"
-   ```
+### 🚧 En Desarrollo
+- [ ] Ejemplos de componentes React reutilizables
+- [ ] Patrones de Next.js (SSR, SSG, ISR)
+- [ ] Configuraciones de Docker
+- [ ] Scripts de deployment
+- [ ] Configuraciones de testing
 
-4. Conecta el repositorio remoto:
-   ```bash
-   git remote add origin git@github.com:Teomago/test-proyect.git
-   ```
-5. Sube los cambios:
-   ```bash
-   git push -u origin main
-   ```
+### 📋 Planificado
+- [ ] Integración con APIs externas
+- [ ] Configuraciones de CI/CD
+- [ ] Guías de seguridad
+- [ ] Optimización de performance
+- [ ] Mejores prácticas de SEO
 
 ---
 
-## 5. Ejecutar un Servidor de Desarrollo
+## 🤝 Contribuciones
 
-### 5.1. Crear un proyecto con Next.js y pnpm
-1. Crea un proyecto Next.js:
-   ```bash
-   npx create-next-app@latest my-nextjs-app --use-pnpm
-   cd my-nextjs-app
-   ```
-2. Inicia el servidor de desarrollo:
-   ```bash
-   pnpm run dev
-   ```
+Este repositorio está diseñado para crecer y mejorar con el tiempo. Las contribuciones son bienvenidas para:
 
-3. Desde tu navegador en Windows, accede a:
-   ```
-   http://localhost:3000
-   ```
+- Agregar nueva documentación
+- Mejorar documentación existente
+- Corregir errores o información desactualizada
+- Añadir ejemplos prácticos
+- Sugerir mejores prácticas
 
 ---
 
-## 6. Acceder a Archivos desde Windows
+## 📖 Cómo Usar Esta Documentación
 
-Puedes acceder a los archivos de WSL desde Windows navegando a:
-```
-\\wsl.localhost\Ubuntu\home\<TuUsuario>\proyectos
-```
-
-### Abrir en Visual Studio Code
-1. Instala la extensión **Remote - WSL** en VS Code.
-2. Desde WSL, abre el proyecto con:
-   ```bash
-   code .
-   ```
+1. **Para setup inicial**: Comienza con la carpeta [`setup/`](./setup/) para configurar tu entorno
+2. **Para autenticación**: Consulta [`auth/`](./auth/) para implementar login y seguridad
+3. **Para ejemplos**: Explora [`examples/`](./examples/) para código reutilizable
+4. **Para navegación**: Usa los README.md de cada carpeta como índices
 
 ---
 
-¡Con estos pasos tienes tu entorno de desarrollo completamente configurado para trabajar con WSL, Node.js, Git, y Next.js!
+## 🏷️ Etiquetas y Categorías
 
-# Configuración de MongoDB en WSL y Conexión desde MongoDB Compass
-
-Esta guía detalla los pasos necesarios para instalar, configurar y solucionar problemas de MongoDB en WSL (Windows Subsystem for Linux) y conectarlo con MongoDB Compass en Windows.
-
----
-
-## **1. Instalación de MongoDB en WSL**
-Sigue estos pasos para instalar MongoDB en tu distribución de Linux dentro de WSL:
-
-1. **Actualizar los paquetes del sistema**:
-   ```bash
-   sudo apt update && sudo apt upgrade
-   ```
-
-2. **Instalar herramientas necesarias**:
-   ```bash
-   sudo apt-get install gnupg curl
-   ```
-
-3. **Agregar la clave GPG y el repositorio de MongoDB**:
-   ```bash
-   curl -fsSL https://www.mongodb.org/static/pgp/server-8.0.asc | sudo gpg -o /usr/share/keyrings/mongodb-server-8.0.gpg --dearmor
-   echo "deb [ arch=amd64,arm64 signed-by=/usr/share/keyrings/mongodb-server-8.0.gpg ] https://repo.mongodb.org/apt/ubuntu noble/mongodb-org/8.0 multiverse" | sudo tee /etc/apt/sources.list.d/mongodb-org-8.0.list
-   ```
-
-4. **Instalar MongoDB**:
-   ```bash
-   sudo apt-get update
-   sudo apt-get install -y mongodb-org
-   ```
-
-5. **Iniciar y habilitar el servicio de MongoDB**:
-   ```bash
-   sudo systemctl start mongod
-   sudo systemctl enable mongod
-   ```
+- `#setup` - Configuración de entorno
+- `#wsl` - Windows Subsystem for Linux
+- `#nodejs` - Node.js y herramientas relacionadas
+- `#mongodb` - Base de datos MongoDB
+- `#auth` - Autenticación y autorización
+- `#nextjs` - Framework Next.js
+- `#react` - Biblioteca React
+- `#security` - Seguridad y mejores prácticas
 
 ---
 
-## **2. Configuración de MongoDB**
-Para permitir conexiones externas y solucionar problemas:
-
-1. **Editar el archivo de configuración `/etc/mongod.conf`**:
-   Cambia la configuración de red para que MongoDB acepte conexiones desde cualquier IP:
-   ```yaml
-   net:
-     port: 27017
-     bindIp: 0.0.0.0
-   ```
-
-2. **Reiniciar MongoDB**:
-   ```bash
-   sudo systemctl restart mongod
-   ```
-
-3. **Solucionar problemas de permisos**:
-   Si encuentras errores relacionados con los permisos, ejecuta los siguientes comandos para asegurarte de que MongoDB tiene acceso a sus directorios y archivos importantes:
-   ```bash
-   sudo chown -R mongodb:mongodb /var/lib/mongodb
-   sudo chown mongodb:mongodb /tmp/mongodb-27017.sock
-   sudo systemctl restart mongod
-   ```
-
----
-
-## **3. Configuración del Firewall en Windows**
-Para permitir que MongoDB sea accesible desde MongoDB Compass en Windows:
-
-1. **Abrir el Firewall de Windows**:
-   - Presiona `Win + R`, escribe `firewall.cpl` y presiona Enter.
-   - Ve a **"Configuración avanzada"** en la barra lateral izquierda.
-
-2. **Crear una nueva regla de entrada**:
-   - Haz clic en **"Reglas de entrada"** y selecciona **"Nueva regla"**.
-   - Elige **"Puerto"** como el tipo de regla.
-   - Selecciona **TCP** e ingresa el puerto **27017**.
-   - Permite la conexión y selecciona los perfiles donde deseas aplicarla (por lo general, "Privada" y "Dominio").
-   - Asigna un nombre descriptivo a la regla, por ejemplo: "MongoDB 27017".
-
-3. **Guardar la regla**:
-   Ahora, las conexiones a MongoDB en el puerto 27017 serán permitidas por el Firewall de Windows.
-
----
-
-## **4. Conexión desde MongoDB Compass**
-Una vez que MongoDB está configurado y escuchando en todas las interfaces, puedes conectarte desde MongoDB Compass en Windows:
-
-1. **Obtener la IP de WSL**:
-   Ejecuta el siguiente comando en tu WSL para obtener la dirección IP:
-   ```bash
-   hostname -I
-   ```
-
-   Por ejemplo, obtendrás una IP como: `172.27.44.19`.
-
-2. **Configurar MongoDB Compass**:
-   - Abre MongoDB Compass en Windows.
-   - Introduce la URI de conexión:
-     ```
-     mongodb://<WSL_IP>:27017
-     ```
-     Reemplaza `<WSL_IP>` con la dirección IP obtenida (por ejemplo, `172.27.44.19`).
-   - Haz clic en **Connect** para conectarte a tu instancia de MongoDB.
-
----
-
-## **5. Recomendaciones de Seguridad**
-Si configuraste `bindIp: 0.0.0.0`, MongoDB estará accesible desde todas las interfaces de red. Esto puede ser un riesgo de seguridad si tu máquina está expuesta a redes no confiables. Para proteger tu instancia:
-
-1. **Habilitar la autenticación**:
-   Edita el archivo `/etc/mongod.conf` y habilita la autorización:
-   ```yaml
-   security:
-     authorization: enabled
-   ```
-   Reinicia MongoDB para aplicar los cambios:
-   ```bash
-   sudo systemctl restart mongod
-   ```
-
-2. **Crear un usuario administrador**:
-   Conéctate a MongoDB desde WSL con `mongosh`:
-   ```bash
-   mongosh
-   ```
-   Cambia a la base de datos `admin` y crea un usuario con permisos de administrador:
-   ```javascript
-   use admin
-   db.createUser({
-     user: "admin",
-     pwd: "securepassword",
-     roles: [ { role: "root", db: "admin" } ]
-   });
-   ```
-
-3. **Actualizar la conexión en Compass**:
-   Usa la URI con credenciales:
-   ```
-   mongodb://admin:securepassword@<WSL_IP>:27017
-   ```
-
----
-
-## **6. Verificación Final**
-- Verifica que MongoDB está corriendo:
-  ```bash
-  sudo systemctl status mongod
-  ```
-- Prueba la conexión desde MongoDB Compass y asegúrate de que todo está funcionando correctamente.
-
----
-
-¡Con esto, tu entorno de MongoDB en WSL está configurado y listo para usarse con MongoDB Compass desde Windows!
+¡Explora la documentación y encuentra las guías que necesitas para tu próximo proyecto! 🚀
